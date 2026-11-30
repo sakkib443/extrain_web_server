@@ -88,6 +88,8 @@ app.use(async (req: Request, res: Response, next) => {
 const allowedOrigins = [
   config.frontend_url,
   'http://localhost:3000',
+  'https://www.extrainweb.com',
+  'https://extrainweb.com',
   'https://extrainweb.vercel.app',
   'https://extrain-web-client.vercel.app',
 ].filter(Boolean);

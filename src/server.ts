@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import app from './app';
 import config from './app/config';
 import { connectDB, cleanupStaleIndexes } from './app/utils/dbConnect';
+
 // ==================== Uncaught Exception Handler ====================
 process.on('uncaughtException', (error) => {
   console.error('💥 UNCAUGHT EXCEPTION! Shutting down...');
@@ -10,9 +11,9 @@ process.on('uncaughtException', (error) => {
   process.exit(1);
 });
 
-// ==================== Local Development Server ====================
-// শুধুমাত্র local development এ server চালু হবে
-if (process.env.NODE_ENV !== 'production') {
+// ==================== Long-running Server (local + Coolify/VPS) ====================
+// Vercel runs the exported app as a serverless function; everywhere else (local dev, Coolify, any VPS) we listen on PORT.
+if (!process.env.VERCEL) {
   (async () => {
     try {
       await connectDB();
@@ -54,3 +55,4 @@ if (process.env.NODE_ENV !== 'production') {
 
 // ==================== Export for Vercel ====================
 export default app;
+
