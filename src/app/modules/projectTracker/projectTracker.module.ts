@@ -747,6 +747,12 @@ const ProjectTrackerService = {
             await existing.save(); // pre-save: profit auto
             return existing;
         }
+        // a new record with no expiry gets 1 year after the purchase (order) date, so renewals can track it
+        if (!fields.expiryDate && fields.purchaseDate) {
+            const exp = new Date(fields.purchaseDate);
+            exp.setFullYear(exp.getFullYear() + 1);
+            fields.expiryDate = exp;
+        }
         return Domain.create(fields);
     },
 
