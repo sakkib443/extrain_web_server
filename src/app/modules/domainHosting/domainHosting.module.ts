@@ -101,7 +101,8 @@ const pickFields = (p: any): Record<string, any> => {
         if (!STATUSES.includes(p.status)) throw new AppError(400, 'Status ভুল');
         out.status = p.status;
     }
-    if (p.billing !== undefined) out.billing = p.billing === 'included' ? 'included' : 'separate';
+    // domain/hosting money is always kept apart from the project price (no 'included' any more)
+    if (p.billing !== undefined) out.billing = 'separate';
     if (p.autoRenew !== undefined) out.autoRenew = !!p.autoRenew;
     if (p.hostingGB !== undefined) out.hostingGB = p.hostingGB === '' || p.hostingGB === null ? undefined : money(p.hostingGB) || undefined;
     if (p.cycleMonths !== undefined) {

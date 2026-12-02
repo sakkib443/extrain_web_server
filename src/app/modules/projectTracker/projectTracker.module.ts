@@ -722,7 +722,8 @@ const ProjectTrackerService = {
             fromProject: true,
             // money / billing are written only when the form actually sent them — an editor's form has none,
             // so saving a project as an editor can never reset a price to 0
-            ...(d.billing !== undefined ? { billing: d.billing === 'included' ? 'included' : 'separate' } : {}),
+            // domain/hosting money is always separate from the project price
+            billing: 'separate',
             ...(d.buyPrice !== undefined ? { buyPrice: Number(d.buyPrice) || 0 } : {}),
             ...(d.sellPrice !== undefined ? { sellPrice: Number(d.sellPrice) || 0 } : {}),
             ...(d.clientPaid !== undefined ? { clientPaid: Number(d.clientPaid) || 0 } : {}),
